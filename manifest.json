@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CSP Automation Helper",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "description": "Automatic customer session saving with explicit save confirmation and Other-bank dropdown memory.",
   "permissions": [
     "activeTab",
@@ -13,7 +13,9 @@
   "host_permissions": [
     "https://digipayweb.csccloud.in/*",
     "https://digipaylite.in/*",
-    "https://raw.githubusercontent.com/*"
+    "https://raw.githubusercontent.com/*",
+    "https://cdn.jsdelivr.net/*",
+    "https://raw.githack.com/*"
   ],
   "background": {
     "service_worker": "background.js"

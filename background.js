@@ -15,6 +15,15 @@ const GITHUB_REPO = "sanjaynag28-jpg/csp";
 const GITHUB_BRANCH = "main";
 const OFFLINE_GRACE_MS = 2 * 60 * 60 * 1000;
 
+// config.json ke liye 3 alag-alag source. Agar kisi ek network/ISP par
+// raw.githubusercontent.com block ho, to baaki source se Key verify ho jayegi.
+// Sab fail hone par extension ke andar rakhi config.json (bundled) use hogi.
+const CONFIG_SOURCES = [
+  `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/config.json`,
+  `https://cdn.jsdelivr.net/gh/${GITHUB_REPO}@${GITHUB_BRANCH}/config.json`,
+  `https://raw.githack.com/${GITHUB_REPO}/${GITHUB_BRANCH}/config.json`
+];
+
 let lastCheckAt = 0;
 let lastRemoteCheckAt = 0;
 let reinjectPromise = null;
@@ -116,6 +125,37 @@ function resolveActiveNotification(cfg, userKeyHash = "") {
   };
 }
 
+async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {cache: "no-store", signal: ctrl.signal});
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data || typeof data !== "object") throw new Error("bad_json");
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadConfig(now) {
+  let lastErr = null;
+  for (const base of CONFIG_SOURCES) {
+    try {
+      return await fetchJsonWithTimeout(`${base}?t=${now}`);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  // Offline / blocked network fallback: extension ke saath aayi config.json
+  try {
+    return await fetchJsonWithTimeout(chrome.runtime.getURL("config.json"), 4000);
+  } catch (_) {
+    throw lastErr || new Error("config_unreachable");
+  }
+}
+
 async function checkRemoteControl(force = false, incomingCscId = "") {
   const localVer = chrome.runtime.getManifest().version;
   if (!isRemoteControlConfigured()) {
@@ -152,19 +192,9 @@ async function checkRemoteControl(force = false, incomingCscId = "") {
   ]);
   const userKey = String(cspAccessKey || "").trim().toUpperCase();
   const currentCscId = normalizeCscId(incomingCscId || cspDetectedCscId);
-  const url = `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/config.json?t=${now}`;
 
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 10000);
-    let res;
-    try {
-      res = await fetch(url, {cache: "no-store", signal: ctrl.signal});
-    } finally {
-      clearTimeout(timer);
-    }
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const cfg = await res.json();
+    const cfg = await loadConfig(now);
     const latestVersion = String(cfg?.version || localVer);
     const updateAvailable = compareVersions(latestVersion, localVer) > 0;
     const notice = String(cfg?.notice || "").trim();

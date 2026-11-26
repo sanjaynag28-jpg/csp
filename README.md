@@ -1,4 +1,4 @@
-# 🛡️ CSP Automation Helper (v0.2.15)
+# 🛡️ CSP Automation Helper (v0.2.16)
 ### DigiPay Web (`digipayweb.csccloud.in`) एवं DigiPay Lite (`digipaylite.in`)
 
 ---
@@ -33,15 +33,23 @@
 4. अपना Extract किया हुआ फ़ोल्डर (`D:\CSP-Automation`) चुनें और **Select Folder** दबाएँ।  
    *(Chrome में CSP Automation Helper जुड़ जाएगा)*
 
-### चरण 3: ऑटो-अपडेट चालू करें (ज़रूरी)
-1. फ़ोल्डर के अंदर मौजूद **`Setup-AutoUpdate.bat`** फ़ाइल पर **1 बार डबल-क्लिक** करें।  
-   *(यह बैकग्राउंड ऑटो-अपडेट चालू कर देगा — आगे जब भी कोई नया फ़ीचर या सुधार आएगा, वह आपके PC पर अपने आप आ जाएगा)*
-
-### चरण 4: DigiPay खोलें और Key वेरिफाई करें
+### चरण 3: DigiPay खोलें और Key वेरिफाई करें
 1. **DigiPay Web** या **DigiPay Lite** में लॉगिन करें।
 2. नीचे स्क्रीन पर एक्सटेंशन की पट्टी दिखेगी।
 3. वहाँ Access Key बॉक्स में Key डालें: **`TEST123`** (या Admin से मिली व्यक्तिगत Key)।
 4. **"✓ Verify"** बटन दबाएँ — एक्सटेंशन तुरंत सक्रिय हो जाएगा!
+
+---
+
+## ⚠️ Chrome / Windows "Virus" चेतावनी (ज़रूरी जानकारी)
+
+- पुरानी ZIP में `Setup-AutoUpdate.bat`, `Update.ps1` और `AutoUpdateSilent.vbs` जैसी स्क्रिप्ट थीं। Windows Defender उन्हें गलती से **Trojan:Script/Ulthar.A!ml** समझकर डिलीट कर देता था — इसलिए फ़ाइल "virus" जैसी लगती थी।
+- **नई ZIP (v0.2.16) में ये सभी स्क्रिप्ट हटा दी गई हैं।** अब ZIP में सिर्फ़ एक्सटेंशन की सुरक्षित फ़ाइलें हैं।
+- अगर Chrome डाउनलोड करते समय "This file may be dangerous" दिखाए, तो **Keep / रखें** पर क्लिक करें।
+- नई ZIP में कोई `.bat`, `.ps1` या `.vbs` फ़ाइल नहीं है — आप खुद देख सकते हैं।
+
+### अपडेट कैसे पाएँ?
+नया वर्ज़न आने पर ऊपर वाला ZIP दोबारा डाउनलोड करके उसी फ़ोल्डर में Extract कर दें, और `chrome://extensions` में एक्सटेंशन का **Reload (↻)** बटन दबा दें। आपकी Key और सेटिंग्स सुरक्षित रहती हैं।
 
 ---
 
