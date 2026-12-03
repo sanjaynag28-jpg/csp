@@ -1969,7 +1969,9 @@
 
     const statusLabels = {
       local: "🖥 Local Mode",
-      active: st.offlineGrace ? "✅ Active (Offline Grace)" : "✅ Active (चालू)",
+      active: st.offlineGrace
+        ? `✅ Active (Offline — ${typeof st.offlineGraceDaysLeft === "number" ? st.offlineGraceDaysLeft : "?"} दिन बाकी)`
+        : "✅ Active (चालू)",
       no_key: "🔑 Access Key नहीं डाली",
       invalid_key: "❌ गलत Access Key",
       key_disabled: "⏸ Admin द्वारा बंद",
@@ -2057,6 +2059,10 @@
         let isUrgent = false;
         if (licenseState?.updateAvailable && licenseState?.latestVersion) {
           parts.push(`🔔 नया अपडेट v${licenseState.latestVersion} उपलब्ध`);
+        }
+        if (licenseState?.offlineGrace && typeof licenseState?.offlineGraceDaysLeft === "number" && licenseState.offlineGraceDaysLeft <= 1) {
+          parts.push("⚠ इंटरनेट जल्द चालू करें — 1 दिन बाद Extension बंद हो जाएगा");
+          isWarn = true;
         }
         if (licenseAllowed && typeof licenseState?.daysLeft === "number" && licenseState.daysLeft >= 0 && licenseState.daysLeft <= 7) {
           parts.push(`⚠ लाइसेंस ${licenseState.daysLeft === 0 ? "आज" : `${licenseState.daysLeft} दिन में`} समाप्त होगा (${licenseState.expires})`);

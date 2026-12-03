@@ -13,11 +13,13 @@ const MAX_LOGS = 400;
 // ============================================================
 const GITHUB_REPO = "sanjaynag28-jpg/csp";
 const GITHUB_BRANCH = "main";
-const OFFLINE_GRACE_MS = 2 * 60 * 60 * 1000;
+// Offline grace: extension har 5 min me config check karta hai. Agar lagatar
+// 3 din tak internet/GitHub na mile to license lock ho jayega (fail-closed).
+const OFFLINE_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
 
 // config.json ke liye 3 alag-alag source. Agar kisi ek network/ISP par
 // raw.githubusercontent.com block ho, to baaki source se Key verify ho jayegi.
-// Sab fail hone par extension ke andar rakhi config.json (bundled) use hogi.
+// Teeno fail = extension lock (fail-closed) — 3 din ki offline grace ke baad.
 const CONFIG_SOURCES = [
   `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/config.json`,
   `https://cdn.jsdelivr.net/gh/${GITHUB_REPO}@${GITHUB_BRANCH}/config.json`,
@@ -148,12 +150,10 @@ async function loadConfig(now) {
       lastErr = err;
     }
   }
-  // Offline / blocked network fallback: extension ke saath aayi config.json
-  try {
-    return await fetchJsonWithTimeout(chrome.runtime.getURL("config.json"), 4000);
-  } catch (_) {
-    throw lastErr || new Error("config_unreachable");
-  }
+  // Fail-closed: koi bhi source na mile to network error throw karo.
+  // Pehle yahan bundled config.json fallback tha jisse offline users purane
+  // rules par hamesha chal sakte the (block bypass). Ab 3-din grace ke baad lock.
+  throw lastErr || new Error("config_unreachable");
 }
 
 async function checkRemoteControl(force = false, incomingCscId = "") {
@@ -447,9 +447,34 @@ async function checkRemoteControl(force = false, incomingCscId = "") {
     await chrome.storage.local.set({cspLicenseStatus: status, cspKeyRegisteredAt: regAt});
     return status;
   } catch (err) {
-    // Temporary offline grace ONLY if previously verified active within OFFLINE_GRACE_MS
+    // Fail-closed offline grace: sirf tab chalega jab pichhle 3 din me license
+    // successfully verify hua ho. 3 din se zyada offline = extension locked.
     if (prev && prev.allowed && prev.key === userKey && prev.lastVerifiedAt && (now - prev.lastVerifiedAt < OFFLINE_GRACE_MS)) {
-      const graceStatus = {...prev, offlineGrace: true, localVersion: localVer, checkedAt: now};
+      const exp = String(prev.expires || "").trim();
+      // Expiry date offline me bhi enforce hogi (local date se check hoti hai).
+      if (exp && /^\d{4}-\d{2}-\d{2}$/.test(exp) && getTodayIsoDate() > exp) {
+        const expiredStatus = {
+          ...prev,
+          allowed: false,
+          reason: "expired",
+          daysLeft: 0,
+          offlineGrace: false,
+          message: `⏰ आपकी Access Key ('${userKey}') की वैधता ${exp} को समाप्त हो गई है। रिन्यू कराने के लिए Admin से संपर्क करें।`,
+          localVersion: localVer,
+          checkedAt: now
+        };
+        await chrome.storage.local.set({cspLicenseStatus: expiredStatus});
+        return expiredStatus;
+      }
+      const msLeft = OFFLINE_GRACE_MS - (now - prev.lastVerifiedAt);
+      const graceStatus = {
+        ...prev,
+        allowed: true,
+        offlineGrace: true,
+        offlineGraceDaysLeft: Math.max(0, Math.ceil(msLeft / 86400000)),
+        localVersion: localVer,
+        checkedAt: now
+      };
       await chrome.storage.local.set({cspLicenseStatus: graceStatus});
       return graceStatus;
     }
@@ -457,7 +482,7 @@ async function checkRemoteControl(force = false, incomingCscId = "") {
       allowed: false,
       configured: true,
       reason: "network_error",
-      message: "🌐 सर्वर से संपर्क नहीं हो पाया (इंटरनेट जाँचें) — कृपया दोबारा '✓ Verify' दबाएँ।",
+      message: "🌐 इंटरनेट/सर्वर से संपर्क नहीं हो पाया। बिना इंटरनेट Extension अधिकतम 3 दिन तक चलता है — अब बंद है। इंटरनेट चालू करके '✓ Verify' दबाएँ।",
       key: userKey,
       name: prev?.name || "",
       expires: prev?.expires || "",
@@ -966,7 +991,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       const csc = normalizeCscId(msg.data?.cscId);
       if (csc) await chrome.storage.local.set({cspDetectedCscId: csc});
       const {cspLicenseStatus} = await chrome.storage.local.get("cspLicenseStatus");
-      const status = cspLicenseStatus || await checkRemoteControl(false, csc);
+      // Offline grace khatam ho gaya ho ya pichhli check network error thi to
+      // fresh check karo — taaki 3 din ke baad lock turant lage aur internet
+      // wapas aane par turant unlock ho jaye.
+      const nowTs = Date.now();
+      const lastVerified = Number(cspLicenseStatus?.lastVerifiedAt || 0);
+      const graceExpired = cspLicenseStatus?.allowed === true && (!lastVerified || nowTs - lastVerified >= OFFLINE_GRACE_MS);
+      const staleNetworkError = cspLicenseStatus?.reason === "network_error" && (!cspLicenseStatus?.checkedAt || nowTs - cspLicenseStatus.checkedAt > 60000);
+      const status = (!cspLicenseStatus || graceExpired || staleNetworkError)
+        ? await checkRemoteControl(true, csc)
+        : cspLicenseStatus;
       sendResponse({ok: true, status});
     } else if (msg.type === "CSP_LICENSE_SET_CSCID") {
       const csc = normalizeCscId(msg.data?.cscId);
