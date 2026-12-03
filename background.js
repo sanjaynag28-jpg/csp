@@ -89,9 +89,10 @@ function maskCscId(id12) {
   return d.length === 12 ? `${d.slice(0, 4)}****${d.slice(-4)}` : "";
 }
 
-function resolveActiveNotification(cfg, userKeyHash = "") {
+function resolveActiveNotification(cfg, userKeyHash = "", updateAvailable = true) {
   const n = cfg && typeof cfg.notification === "object" ? cfg.notification : null;
   if (!n || n.enabled !== true) return null;
+  if (n.onlyIfUpdateAvailable === true && !updateAvailable) return null;
   const title = String(n.title || "").trim();
   const message = String(n.message || "").trim();
   if (!title && !message) return null;
@@ -199,7 +200,7 @@ async function checkRemoteControl(force = false, incomingCscId = "") {
     const updateAvailable = compareVersions(latestVersion, localVer) > 0;
     const notice = String(cfg?.notice || "").trim();
     const keyHash = userKey ? await hashAccessKey(userKey) : "";
-    const notification = resolveActiveNotification(cfg, keyHash);
+    const notification = resolveActiveNotification(cfg, keyHash, updateAvailable);
 
     if (cfg?.globalEnabled === false) {
       const status = {

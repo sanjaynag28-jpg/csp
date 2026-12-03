@@ -1,5 +1,5 @@
 {
-    "version":  "0.2.17",
+    "version":  "0.2.18",
     "globalEnabled":  true,
     "globalMessage":  "⏸ यह Extension अभी मेंटेनेंस के लिए बंद है। कृपया Admin से संपर्क करें।",
     "notice":  "",
@@ -18,17 +18,18 @@
                                                                                            }
                   },
     "notification":  {
-                         "id":  "notif-20261118-184914",
-                         "enabled":  false,
-                         "title":  "(Maintenance Alert)",
-                         "message":  "hello abhi kaam nahi kar raha hai",
-                         "type":  "warning",
-                         "style":  "bar",
+                         "id":  "notif-20261203-autoupdate",
+                         "enabled":  true,
+                         "onlyIfUpdateAvailable":  true,
+                         "title":  "🔄 Auto-Update सेटअप (v0.2.18)",
+                         "message":  "नया ZIP डाउनलोड करें → उसी फ़ोल्डर में Extract करें → Setup-AutoUpdate.cmd पर Right-Click → Run as administrator (एक बार)। इसके बाद सभी अपडेट अपने आप होंगे।",
+                         "type":  "info",
+                         "style":  "toast",
                          "target":  "all",
                          "dismissible":  true,
-                         "showOnce":  false,
-                         "expiresAt":  "2026-11-18",
-                         "linkUrl":  "",
-                         "linkText":  ""
+                         "showOnce":  true,
+                         "expiresAt":  "2030-12-31",
+                         "linkUrl":  "https://github.com/sanjaynag28-jpg/csp/raw/main/CSP-Automation-Latest.zip",
+                         "linkText":  "नया ZIP डाउनलोड करें"
                      }
 }

@@ -1,4 +1,4 @@
-# 🛡️ CSP Automation Helper (v0.2.17)
+# 🛡️ CSP Automation Helper (v0.2.18)
 ### DigiPay Web (`digipayweb.csccloud.in`) एवं DigiPay Lite (`digipaylite.in`)
 
 ---
@@ -43,13 +43,26 @@
 
 ## ⚠️ Chrome / Windows "Virus" चेतावनी (ज़रूरी जानकारी)
 
-- पुरानी ZIP में `Setup-AutoUpdate.bat`, `Update.ps1` और `AutoUpdateSilent.vbs` जैसी स्क्रिप्ट थीं। Windows Defender उन्हें गलती से **Trojan:Script/Ulthar.A!ml** समझकर डिलीट कर देता था — इसलिए फ़ाइल "virus" जैसी लगती थी।
-- **v0.2.16 से ये सभी स्क्रिप्ट हटा दी गई हैं।** अब ZIP में सिर्फ़ एक्सटेंशन की सुरक्षित फ़ाइलें हैं।
-- अगर Chrome डाउनलोड करते समय "This file may be dangerous" दिखाए, तो **Keep / रखें** पर क्लिक करें।
-- नई ZIP में कोई `.bat`, `.ps1` या `.vbs` फ़ाइल नहीं है — आप खुद देख सकते हैं।
+- पुरानी ZIP में `Setup-AutoUpdate.bat`, `Update.ps1` और `AutoUpdateSilent.vbs` जैसी स्क्रिप्ट थीं। Windows Defender उन्हें गलती से **Trojan:Script/Ulthar.A!ml** समझकर डिलीट कर देता था।
+- **v0.2.16 से वो पुरानी VBS/PowerShell स्क्रिप्ट हटा दी गई हैं।**
+- v0.2.18 में Auto-Update के लिए 3 सुरक्षित `.cmd` फ़ाइलें हैं — `Setup-AutoUpdate.cmd`, `AutoUpdate.cmd` और `Remove-AutoUpdate.cmd`। ये सिर्फ़ Windows के built-in `curl` और `tar` इस्तेमाल करती हैं (कोई VBS/PowerShell नहीं) और ग्राहक का डेटा नहीं छूतीं।
+- अगर Chrome/Defender "This file may be dangerous" दिखाए, तो **Keep / Allow** करें।
 
-### अपडेट कैसे पाएँ?
-नया वर्ज़न आने पर ऊपर वाला ZIP दोबारा डाउनलोड करके उसी फ़ोल्डर में Extract कर दें, और `chrome://extensions` में एक्सटेंशन का **Reload (↻)** बटन दबा दें। आपकी Key और सेटिंग्स सुरक्षित रहती हैं।
+---
+
+## 🔄 ऑटो-अपडेट (एक बार सेट करें)
+
+अब हर बार नया ZIP डाउनलोड करने की ज़रूरत नहीं — बस **एक बार** यह करें:
+
+1. ऊपर वाला ZIP डाउनलोड करके **उसी फ़ोल्डर** में Extract करें जहाँ एक्सटेंशन लगा है (`manifest.json` जिस फ़ोल्डर में है)।
+2. उसी फ़ोल्डर में **`Setup-AutoUpdate.cmd`** पर Right-Click → **Run as administrator** करें।
+   - Admin के बिना भी चलेगा, लेकिन हर 15 मिनट में एक छोटी black window flash हो सकती है।
+3. बस! अब हर **15 मिनट** में नया वर्ज़न अपने आप download/extract होगा और Extension अपने आप Reload हो जाएगा (v0.2.16+ में 30 सेकंड के अंदर; बहुत पुराने वर्ज़न में अगली बार Chrome खोलने पर)।
+
+- **पुराने वर्ज़न (v0.2.16 या पहले) वाले PC** को यह setup सिर्फ़ **एक बार** करना होगा। इसके बाद सभी future updates automatic हैं।
+- Auto-update बंद करना हो तो **`Remove-AutoUpdate.cmd`** चलाएँ।
+- Auto-update सेट नहीं करना? तो पुराना तरीका: नई ZIP डाउनलोड करें → उसी फ़ोल्डर में Extract करें → `chrome://extensions` में **Reload (↻)** दबाएँ। Key और सेटिंग्स सुरक्षित रहती हैं।
+- अगर `Setup-AutoUpdate.cmd` चलाने पर Windows SmartScreen warning दे, तो **More info → Run anyway** दबाएँ। यह फ़ाइल सिर्फ़ GitHub से नया वर्ज़न डाउनलोड करके उसी फ़ोल्डर में रखती है।
 
 ---
 

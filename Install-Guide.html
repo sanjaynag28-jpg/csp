@@ -64,9 +64,20 @@
 
     <div class="step" style="border-left-color:#dc2626; background:#fef2f2;">
       <h3 style="color:#991b1b;">⚠️ Chrome / Windows "Virus" चेतावनी</h3>
-      पुरानी ZIP में <code>Setup-AutoUpdate.bat</code>, <code>Update.ps1</code> और <code>AutoUpdateSilent.vbs</code> थीं, जिन्हें Windows Defender गलती से <strong>Trojan:Script/Ulthar.A!ml</strong> समझकर डिलीट कर देता था। <strong>v0.2.16 से ये सभी स्क्रिप्ट हटा दी गई हैं</strong> — अब सिर्फ़ सुरक्षित एक्सटेंशन फ़ाइलें हैं। अगर Chrome "This file may be dangerous" दिखाए तो <strong>Keep / रखें</strong> दबाएँ।
+      पुरानी ZIP में <code>Setup-AutoUpdate.bat</code>, <code>Update.ps1</code> और <code>AutoUpdateSilent.vbs</code> थीं, जिन्हें Windows Defender गलती से <strong>Trojan:Script/Ulthar.A!ml</strong> समझकर डिलीट कर देता था। <strong>v0.2.16 से वो पुरानी VBS/PowerShell स्क्रिप्ट हटा दी गई हैं</strong>। v0.2.18 में Auto-Update के लिए 3 सुरक्षित <code>.cmd</code> फ़ाइलें हैं जो सिर्फ़ Windows के built-in <code>curl</code> और <code>tar</code> इस्तेमाल करती हैं। अगर Chrome/Defender "This file may be dangerous" दिखाए तो <strong>Keep / Allow</strong> दबाएँ।
+    </div>
+
+    <div class="step" style="border-left-color:#16a34a; background:#f0fdf4;">
+      <h3 style="color:#166534;">🔄 ऑटो-अपडेट (सिर्फ़ एक बार सेट करें)</h3>
+      अब हर बार नया ZIP डाउनलोड करने की ज़रूरत नहीं। बस एक बार करें:
+      <ol>
+        <li>नई ZIP डाउनलोड करके <strong>उसी फ़ोल्डर</strong> में Extract करें जहाँ एक्सटेंशन लगा है (<code>manifest.json</code> जिस फ़ोल्डर में है)।</li>
+        <li>उसी फ़ोल्डर में <code>Setup-AutoUpdate.cmd</code> पर Right-Click → <strong>Run as administrator</strong> दबाएँ। (Admin के बिना भी चलेगा, लेकिन हर 15 मिनट में छोटी black window flash हो सकती है।)</li>
+        <li>बस! अब हर <strong>15 मिनट</strong> में नया वर्ज़न अपने आप download/extract होगा और Extension अपने आप Reload हो जाएगा (v0.2.16+ में 30 सेकंड के अंदर; बहुत पुराने वर्ज़न में अगली बार Chrome खोलने पर)।</li>
+      </ol>
+      <strong>पुराने वर्ज़न (v0.2.16 या पहले) वाले PC</strong> को यह setup सिर्फ़ एक बार करना होगा — इसके बाद सभी future updates automatic हैं। Auto-update बंद करना हो तो <code>Remove-AutoUpdate.cmd</code> चलाएँ। Auto-update सेट नहीं करना? तो नई ZIP दोबारा डाउनलोड करें, उसी फ़ोल्डर में Extract करें और <code>chrome://extensions</code> में <strong>Reload (↻)</strong> दबाएँ। आपकी Key और सेटिंग्स सुरक्षित रहती हैं।
       <br><br>
-      <strong>अपडेट:</strong> नई ZIP दोबारा डाउनलोड करें, उसी फ़ोल्डर में Extract करें और <code>chrome://extensions</code> में <strong>Reload (↻)</strong> दबाएँ। आपकी Key और सेटिंग्स सुरक्षित रहती हैं।
+      अगर <code>Setup-AutoUpdate.cmd</code> चलाने पर Windows SmartScreen warning दे, तो <strong>More info → Run anyway</strong> दबाएँ। यह फ़ाइल सिर्फ़ GitHub से नया वर्ज़न डाउनलोड करके उसी फ़ोल्डर में रखती है।
     </div>
 
     <div class="step" style="border-left-color:#f59e0b; background:#fffbeb;">
