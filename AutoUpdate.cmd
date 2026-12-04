@@ -23,6 +23,11 @@ set "SOURCE=jsdelivr"
 set "BASE=https://cdn.jsdelivr.net/gh/sanjaynag28-jpg/csp@main"
 call :get_manifest
 if not errorlevel 1 goto :have_base
+rem Release asset: alag domain, raw/jsDelivr dono block ho to bhi chalta hai.
+set "SOURCE=release"
+set "BASE=https://github.com/sanjaynag28-jpg/csp/releases/download/setup"
+call :get_manifest
+if not errorlevel 1 goto :have_base
 set "SOURCE=githack"
 set "BASE=https://raw.githack.com/sanjaynag28-jpg/csp/main"
 call :get_manifest
