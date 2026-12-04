@@ -12,3 +12,4 @@ Setup-AutoUpdate.bat
 Remove-AutoUpdate.bat
 Admin-Panel.ps1
 Admin-Panel.bat
+csp-update-log.txt

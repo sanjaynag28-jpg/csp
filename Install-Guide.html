@@ -38,13 +38,13 @@
     <h2>📖 आसान सेटअप स्टेप्स (सिर्फ़ 1 बार)</h2>
 
     <div class="step">
-      <h3>1. फ़ोल्डर को सुरक्षित जगह रखें</h3>
-      इस Extract (अनज़िप) किए हुए फ़ोल्डर को किसी पक्की जगह पर रखें (जैसे <code>D:\CSP-Automation</code>)। इसे बाद में डिलीट या रीनेम न करें।
+      <h3>1. Setup Wizard डाउनलोड करके चलाएँ (अपने आप इंस्टॉल)</h3>
+      <a href="https://github.com/sanjaynag28-jpg/csp/raw/main/CSP-Setup.cmd"><strong>⚡ CSP-Setup.cmd डाउनलोड करें</strong></a> और उस पर <strong>Double-Click</strong> करें (SmartScreen warning आए तो <strong>More info → Run anyway</strong>)। विज़ार्ड खुद latest वर्ज़न <code>C:\Users\&lt;आपका नाम&gt;\CSP-Automation</code> में इंस्टॉल करेगा और Auto-Update चालू कर देगा। इस फ़ोल्डर को बाद में डिलीट या रीनेम न करें।
     </div>
 
     <div class="step">
       <h3>2. Chrome Extensions खोलें</h3>
-      Google Chrome खोलें और ऊपर एड्रेस बार में <code>chrome://extensions</code> लिखकर Enter दबाएँ।
+      विज़ार्ड Chrome में <code>chrome://extensions</code> खोल देता है (न खुले तो खुद एड्रेस बार में लिखकर Enter दबाएँ)।
     </div>
 
     <div class="step">
@@ -54,7 +54,7 @@
 
     <div class="step">
       <h3>4. Load Unpacked से फ़ोल्डर जोड़ें</h3>
-      ऊपर बाएँ कोने में <strong>"Load unpacked"</strong> बटन दबाएँ और यही फ़ोल्डर चुनें। एक्सटेंशन Chrome में जुड़ जाएगा।
+      ऊपर बाएँ कोने में <strong>"Load unpacked"</strong> बटन दबाएँ और यह फ़ोल्डर चुनें: <code>C:\Users\&lt;आपका नाम&gt;\CSP-Automation</code>। (यह path विज़ार्ड अपने आप clipboard में copy कर देता है।) एक्सटेंशन Chrome में जुड़ जाएगा।
     </div>
 
     <div class="step">
@@ -64,20 +64,20 @@
 
     <div class="step" style="border-left-color:#dc2626; background:#fef2f2;">
       <h3 style="color:#991b1b;">⚠️ Chrome / Windows "Virus" चेतावनी</h3>
-      पुरानी ZIP में <code>Setup-AutoUpdate.bat</code>, <code>Update.ps1</code> और <code>AutoUpdateSilent.vbs</code> थीं, जिन्हें Windows Defender गलती से <strong>Trojan:Script/Ulthar.A!ml</strong> समझकर डिलीट कर देता था। <strong>v0.2.16 से वो पुरानी VBS/PowerShell स्क्रिप्ट हटा दी गई हैं</strong>। v0.2.18 में Auto-Update के लिए 3 सुरक्षित <code>.cmd</code> फ़ाइलें हैं जो सिर्फ़ Windows के built-in <code>curl</code> और <code>tar</code> इस्तेमाल करती हैं। अगर Chrome/Defender "This file may be dangerous" दिखाए तो <strong>Keep / Allow</strong> दबाएँ।
+      पुरानी ZIP में <code>Setup-AutoUpdate.bat</code>, <code>Update.ps1</code> और <code>AutoUpdateSilent.vbs</code> थीं, जिन्हें Windows Defender गलती से <strong>Trojan:Script/Ulthar.A!ml</strong> समझकर डिलीट कर देता था। <strong>v0.2.16 से वो पुरानी VBS/PowerShell स्क्रिप्ट हटा दी गई हैं</strong>। v0.2.18 में Auto-Update के लिए सुरक्षित <code>.cmd</code> फ़ाइलें हैं — <code>CSP-Setup.cmd</code>, <code>Setup-AutoUpdate.cmd</code>, <code>AutoUpdate.cmd</code> और <code>Remove-AutoUpdate.cmd</code> — जो सिर्फ़ Windows के built-in <code>curl</code> और <code>tar</code> इस्तेमाल करती हैं। अगर Chrome/Defender "This file may be dangerous" दिखाए तो <strong>Keep / Allow</strong> दबाएँ।
     </div>
 
     <div class="step" style="border-left-color:#16a34a; background:#f0fdf4;">
-      <h3 style="color:#166534;">🔄 ऑटो-अपडेट (सिर्फ़ एक बार सेट करें)</h3>
-      अब हर बार नया ZIP डाउनलोड करने की ज़रूरत नहीं। बस एक बार करें:
+      <h3 style="color:#166534;">🔄 ऑटो-अपडेट (अपने आप चालू)</h3>
+      Setup Wizard चलाने पर Auto-Update <strong>अपने आप</strong> सेट हो जाता है — बाद में कुछ नहीं करना:
       <ol>
-        <li>नई ZIP डाउनलोड करके <strong>उसी फ़ोल्डर</strong> में Extract करें जहाँ एक्सटेंशन लगा है (<code>manifest.json</code> जिस फ़ोल्डर में है)।</li>
-        <li>उसी फ़ोल्डर में <code>Setup-AutoUpdate.cmd</code> पर Right-Click → <strong>Run as administrator</strong> दबाएँ। (Admin के बिना भी चलेगा, लेकिन हर 15 मिनट में छोटी black window flash हो सकती है।)</li>
-        <li>बस! अब हर <strong>15 मिनट</strong> में नया वर्ज़न अपने आप download/extract होगा और Extension अपने आप Reload हो जाएगा (v0.2.16+ में 30 सेकंड के अंदर; बहुत पुराने वर्ज़न में अगली बार Chrome खोलने पर)।</li>
+        <li>विज़ार्ड Windows Scheduled Task <code>CSP-Automation-AutoUpdate</code> बनाता है।</li>
+        <li>यह हर <strong>15 मिनट</strong> में GitHub से नया वर्ज़न जाँचकर <strong>उसी फ़ोल्डर</strong> में बदल देता है और Extension ~30 सेकंड में अपने आप Reload हो जाता है।</li>
+        <li>पुराना वर्ज़न (downgrade) कभी नहीं लगता — सिर्फ़ नया वर्ज़न ही आता है।</li>
       </ol>
-      <strong>पुराने वर्ज़न (v0.2.16 या पहले) वाले PC</strong> को यह setup सिर्फ़ एक बार करना होगा — इसके बाद सभी future updates automatic हैं। Auto-update बंद करना हो तो <code>Remove-AutoUpdate.cmd</code> चलाएँ। Auto-update सेट नहीं करना? तो नई ZIP दोबारा डाउनलोड करें, उसी फ़ोल्डर में Extract करें और <code>chrome://extensions</code> में <strong>Reload (↻)</strong> दबाएँ। आपकी Key और सेटिंग्स सुरक्षित रहती हैं।
+      <strong>पुराने वर्ज़न (v0.2.16 या पहले) वाले PC</strong> को नया <code>CSP-Setup.cmd</code> सिर्फ़ एक बार चलाना होगा — यह मौजूदा फ़ोल्डर को ही update करेगा, Key और सेटिंग्स सुरक्षित रहेंगी। Auto-update बंद करना हो तो <code>Remove-AutoUpdate.cmd</code> चलाएँ। मैन्युअल तरीका: नई ZIP डाउनलोड करें, उसी फ़ोल्डर में Extract करें और <code>chrome://extensions</code> में <strong>Reload (↻)</strong> दबाएँ।
       <br><br>
-      अगर <code>Setup-AutoUpdate.cmd</code> चलाने पर Windows SmartScreen warning दे, तो <strong>More info → Run anyway</strong> दबाएँ। यह फ़ाइल सिर्फ़ GitHub से नया वर्ज़न डाउनलोड करके उसी फ़ोल्डर में रखती है।
+      अगर Windows SmartScreen warning दे, तो <strong>More info → Run anyway</strong> दबाएँ। ये स्क्रिप्ट्स सिर्फ़ GitHub से नया वर्ज़न उसी फ़ोल्डर में रखती हैं — कोई डेटा नहीं भेजतीं।
     </div>
 
     <div class="step" style="border-left-color:#f59e0b; background:#fffbeb;">

@@ -3,10 +3,14 @@
 
 ---
 
-## 📥 डाउनलोड लिंक (1-Click Download)
+## 📥 डाउनलोड (1-Click Setup)
 
-👉 **[यहाँ क्लिक करके Extension ZIP फ़ाइल डाउनलोड करें](https://github.com/sanjaynag28-jpg/csp/raw/main/CSP-Automation-Latest.zip)**  
-*(फ़ाइल का नाम: `CSP-Automation-Latest.zip` — इसके अंदर सभी फ़ाइलें और गाइड शामिल हैं)*
+👉 **[⚡ एक-क्लिक Setup Wizard डाउनलोड करें (`CSP-Setup.cmd`)](https://github.com/sanjaynag28-jpg/csp/raw/main/CSP-Setup.cmd)**
+
+- फ़ाइल डाउनलोड करके **Double-Click** करें — विज़ार्ड खुद latest वर्ज़न `C:\Users\<आपका नाम>\CSP-Automation` में इंस्टॉल कर देगा, Auto-Update चालू कर देगा और Chrome का extensions पेज खोल देगा।
+- अगर एक्सटेंशन पहले से लगा है, तो विज़ार्ड उसी पुराने फ़ोल्डर को ढूँढकर **in-place update** करता है — आपकी Key और सेटिंग्स सुरक्षित रहती हैं।
+
+*(वैकल्पिक मैन्युअल तरीका: [CSP-Automation-Latest.zip](https://github.com/sanjaynag28-jpg/csp/raw/main/CSP-Automation-Latest.zip) डाउनलोड करके Extract करें — अंदर सभी फ़ाइलें और गाइड शामिल हैं)*
 
 ---
 
@@ -19,19 +23,20 @@
 
 ## 📖 आसान इंस्टॉलेशन गाइड (सिर्फ़ 1 बार करना है)
 
-### चरण 1: फ़ाइल अनज़िप (Extract) करें
-1. ऊपर दिए गए लिंक से **`CSP-Automation-Latest.zip`** डाउनलोड करें।
-2. डाउनलोड हुई ZIP फ़ाइल पर राइट-क्लिक करके **"Extract All..."** (अनज़िप) करें।
-3. इसे अपने कंप्यूटर के किसी सुरक्षित फ़ोल्डर में रखें (जैसे `D:\CSP-Automation` या `C:\CSP-Automation`)।  
-   *(⚠️ ध्यान दें: इस फ़ोल्डर को बाद में कभी डिलीट या रीनेम न करें)*
+### चरण 1: Setup Wizard चलाएँ (अपने आप इंस्टॉल)
+1. ऊपर दिए लिंक से **`CSP-Setup.cmd`** डाउनलोड करें।
+2. फ़ाइल पर **Double-Click** करें। (Windows SmartScreen warning आए तो **More info → Run anyway** दबाएँ।)
+3. विज़ार्ड खुद 6 स्टेप में सब करेगा — latest वर्ज़न डाउनलोड, इंस्टॉल, Auto-Update ON।
+4. इंस्टॉल फ़ोल्डर: `C:\Users\<आपका नाम>\CSP-Automation`  
+   *(⚠️ ध्यान दें: इस फ़ोल्डर को बाद में कभी डिलीट या रीनेम न करें — Auto-Update इसी को अपडेट करता है)*
 
-### चरण 2: Chrome में Extension लोड करें
-1. Google Chrome खोलें और एड्रेस बार में यह लिखकर Enter दबाएँ:  
-   `chrome://extensions`
+### चरण 2: Chrome में Extension लोड करें (सिर्फ़ नई इंस्टॉल पर, एक बार)
+1. विज़ार्ड खुद Chrome में `chrome://extensions` खोल देता है (न खुले तो खुद खोलें)।
 2. ऊपर दाएँ कोने में **Developer mode** का बटन **ON (चालू)** करें।
-3. ऊपर बाएँ कोने में **"Load unpacked"** बटन दबाएँ।
-4. अपना Extract किया हुआ फ़ोल्डर (`D:\CSP-Automation`) चुनें और **Select Folder** दबाएँ।  
-   *(Chrome में CSP Automation Helper जुड़ जाएगा)*
+3. **"Load unpacked"** दबाएँ और यह फ़ोल्डर चुनें:  
+   `C:\Users\<आपका नाम>\CSP-Automation`  
+   *(विज़ार्ड यह path अपने आप clipboard में copy कर देता है — Chrome के folder box में सीधे Paste कर सकते हैं)*
+4. Chrome में CSP Automation Helper जुड़ जाएगा।
 
 ### चरण 3: DigiPay खोलें और Key वेरिफाई करें
 1. **DigiPay Web** या **DigiPay Lite** में लॉगिन करें।
@@ -45,24 +50,24 @@
 
 - पुरानी ZIP में `Setup-AutoUpdate.bat`, `Update.ps1` और `AutoUpdateSilent.vbs` जैसी स्क्रिप्ट थीं। Windows Defender उन्हें गलती से **Trojan:Script/Ulthar.A!ml** समझकर डिलीट कर देता था।
 - **v0.2.16 से वो पुरानी VBS/PowerShell स्क्रिप्ट हटा दी गई हैं।**
-- v0.2.18 में Auto-Update के लिए 3 सुरक्षित `.cmd` फ़ाइलें हैं — `Setup-AutoUpdate.cmd`, `AutoUpdate.cmd` और `Remove-AutoUpdate.cmd`। ये सिर्फ़ Windows के built-in `curl` और `tar` इस्तेमाल करती हैं (कोई VBS/PowerShell नहीं) और ग्राहक का डेटा नहीं छूतीं।
+- v0.2.18 में Auto-Update के लिए सिर्फ़ सुरक्षित `.cmd` फ़ाइलें हैं — `CSP-Setup.cmd`, `Setup-AutoUpdate.cmd`, `AutoUpdate.cmd` और `Remove-AutoUpdate.cmd`। ये Windows के built-in `curl` और `tar` इस्तेमाल करती हैं (कोई VBS नहीं) और ग्राहक का डेटा नहीं छूतीं।
 - अगर Chrome/Defender "This file may be dangerous" दिखाए, तो **Keep / Allow** करें।
 
 ---
 
-## 🔄 ऑटो-अपडेट (एक बार सेट करें)
+## 🔄 ऑटो-अपडेट (अपने आप चालू)
 
-अब हर बार नया ZIP डाउनलोड करने की ज़रूरत नहीं — बस **एक बार** यह करें:
+Setup Wizard चलाने पर Auto-Update **अपने आप** सेट हो जाता है — बाद में कुछ नहीं करना:
 
-1. ऊपर वाला ZIP डाउनलोड करके **उसी फ़ोल्डर** में Extract करें जहाँ एक्सटेंशन लगा है (`manifest.json` जिस फ़ोल्डर में है)।
-2. उसी फ़ोल्डर में **`Setup-AutoUpdate.cmd`** पर Right-Click → **Run as administrator** करें।
-   - Admin के बिना भी चलेगा, लेकिन हर 15 मिनट में एक छोटी black window flash हो सकती है।
-3. बस! अब हर **15 मिनट** में नया वर्ज़न अपने आप download/extract होगा और Extension अपने आप Reload हो जाएगा (v0.2.16+ में 30 सेकंड के अंदर; बहुत पुराने वर्ज़न में अगली बार Chrome खोलने पर)।
+1. विज़ार्ड Windows Scheduled Task **`CSP-Automation-AutoUpdate`** बनाता है।
+2. यह हर **15 मिनट** में GitHub से नया वर्ज़न जाँचता है और **उसी फ़ोल्डर** में बदल देता है।
+3. Extension अगले ~30 सेकंड में अपने आप **Reload** हो जाता है।
+4. पुराना वर्ज़न (downgrade) कभी नहीं लगेगा — सिर्फ़ नया वर्ज़न ही आएगा।
 
-- **पुराने वर्ज़न (v0.2.16 या पहले) वाले PC** को यह setup सिर्फ़ **एक बार** करना होगा। इसके बाद सभी future updates automatic हैं।
+- **पुराने वर्ज़न (v0.2.16 या पहले) वाले PC:** नया `CSP-Setup.cmd` सिर्फ़ **एक बार** चलाएँ — यह आपके मौजूदा फ़ोल्डर को ही update करेगा, Key और सेटिंग्स सुरक्षित रहेंगी।
 - Auto-update बंद करना हो तो **`Remove-AutoUpdate.cmd`** चलाएँ।
-- Auto-update सेट नहीं करना? तो पुराना तरीका: नई ZIP डाउनलोड करें → उसी फ़ोल्डर में Extract करें → `chrome://extensions` में **Reload (↻)** दबाएँ। Key और सेटिंग्स सुरक्षित रहती हैं।
-- अगर `Setup-AutoUpdate.cmd` चलाने पर Windows SmartScreen warning दे, तो **More info → Run anyway** दबाएँ। यह फ़ाइल सिर्फ़ GitHub से नया वर्ज़न डाउनलोड करके उसी फ़ोल्डर में रखती है।
+- Auto-update के बिना मैन्युअल तरीका: नई ZIP डाउनलोड करें → उसी फ़ोल्डर में Extract करें → `chrome://extensions` में **Reload (↻)** दबाएँ। Key और सेटिंग्स सुरक्षित रहती हैं।
+- अगर Windows SmartScreen warning दे, तो **More info → Run anyway** दबाएँ। ये स्क्रिप्ट्स सिर्फ़ GitHub से नया वर्ज़न डाउनलोड करके उसी फ़ोल्डर में रखती हैं — कोई डेटा नहीं भेजतीं।
 
 ---
 

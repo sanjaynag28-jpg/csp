@@ -76,6 +76,8 @@ if errorlevel 1 (
   set "RESULT=extract_failed"
   goto :end
 )
+rem Naya installer ZIP me ho to bhi update karo (purane ZIP me na ho to ignore).
+tar.exe -xf "%ZIP%" -C "%EXTRACT%" CSP-Setup.cmd >nul 2>&1
 
 call :read_version "%EXTRACT%\manifest.json"
 set "XV=%RDV%"
@@ -86,7 +88,7 @@ if /i not "%XV%"=="%RV%" (
 
 rem ---- 3) Copy: code files pehle, manifest.json SABSE LAST ----
 rem (manifest last = extension ko tab reload karna chahiye jab sab files ready hon)
-for %%F in (background.js content.js styles.css config.json README.txt Install-Guide.html) do (
+for %%F in (background.js content.js styles.css config.json README.txt Install-Guide.html CSP-Setup.cmd) do (
   if exist "%EXTRACT%\%%F" (
     copy /y "%EXTRACT%\%%F" "%DIR%\%%F" >nul 2>&1
     if errorlevel 1 (

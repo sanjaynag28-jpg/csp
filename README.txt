@@ -18,17 +18,19 @@ Access Key (एक्सटेंशन चालू करने के लि�
 --------------------------------------------------------
 इंस्टॉल और सेटअप करने का आसान तरीका (सिर्फ़ 1 बार)
 --------------------------------------------------------
-1. डाउनलोड की गई ZIP फ़ाइल को अपने कंप्यूटर में किसी पक्के फ़ोल्डर में
-   Extract (अनज़िप) करें (जैसे D:\CSP-Automation या C:\CSP-Automation)।
+1. Setup Wizard (CSP-Setup.cmd) डाउनलोड करके उस पर Double-Click करें।
+   (SmartScreen warning आए तो "More info" → "Run anyway" दबाएँ।)
+
+2. विज़ार्ड खुद latest वर्ज़न C:\Users\<आपका नाम>\CSP-Automation
+   में इंस्टॉल करेगा और Auto-Update चालू कर देगा।
    *ध्यान दें: इस फ़ोल्डर को बाद में कभी डिलीट या रीनेम न करें।*
 
-2. Google Chrome ब्राउज़र खोलें और ऊपर एड्रेस बार में टाइप करें:
-   chrome://extensions  (और Enter दबाएँ)
+3. विज़ार्ड Chrome में chrome://extensions भी खोल देगा।
+   ऊपर दाएँ कोने में "Developer mode" का स्विच ON (चालू) करें।
 
-3. ऊपर दाएँ कोने में "Developer mode" का स्विच ON (चालू) करें।
-
-4. ऊपर बाएँ कोने में "Load unpacked" बटन दबाएँ और अपना Extract किया हुआ
-   फ़ोल्डर (जैसे D:\CSP-Automation) चुनें।
+4. "Load unpacked" बटन दबाएँ और यह फ़ोल्डर चुनें:
+   C:\Users\<आपका नाम>\CSP-Automation
+   (यह path विज़ार्ड अपने आप clipboard में copy कर देता है।)
    (Chrome में CSP Automation Helper तुरंत जुड़ जाएगा।)
 
 5. DigiPay Web (digipayweb.csccloud.in) या DigiPay Lite (digipaylite.in) खोलें।
@@ -44,40 +46,35 @@ Chrome / Windows "Virus" चेतावनी (ज़रूरी)
   जैसी स्क्रिप्ट थीं, जिन्हें Windows Defender गलती से
   "Trojan:Script/Ulthar.A!ml" समझकर डिलीट कर देता था।
 - v0.2.16 से वो पुरानी VBS/PowerShell स्क्रिप्ट हटा दी गई हैं।
-- v0.2.18 में Auto-Update के लिए 3 सुरक्षित .cmd फ़ाइलें हैं:
-  Setup-AutoUpdate.cmd, AutoUpdate.cmd और Remove-AutoUpdate.cmd।
-  ये सिर्फ़ Windows के built-in curl और tar इस्तेमाल करती हैं
-  (कोई VBS/PowerShell नहीं) और ग्राहक का डेटा नहीं छूतीं।
+- v0.2.18 में Auto-Update के लिए सुरक्षित .cmd फ़ाइलें हैं:
+  CSP-Setup.cmd, Setup-AutoUpdate.cmd, AutoUpdate.cmd और
+  Remove-AutoUpdate.cmd।
+  ये Windows के built-in curl और tar इस्तेमाल करती हैं
+  (कोई VBS नहीं) और ग्राहक का डेटा नहीं छूतीं।
 - अगर Chrome/Defender "This file may be dangerous" दिखाए तो
   "Keep / Allow" दबाएँ।
 
 --------------------------------------------------------
-ऑटो-अपडेट (सिर्फ़ एक बार सेट करें)
+ऑटो-अपडेट (अपने आप चालू)
 --------------------------------------------------------
-अब हर बार नया ZIP डाउनलोड करने की ज़रूरत नहीं। बस एक बार करें:
+Setup Wizard चलाने पर Auto-Update अपने आप सेट हो जाता है:
 
-1. नई ZIP डाउनलोड करके उसी फ़ोल्डर में Extract करें जहाँ
-   एक्सटेंशन लगा है (manifest.json जिस फ़ोल्डर में है)।
+1. विज़ार्ड Windows Scheduled Task "CSP-Automation-AutoUpdate" बनाता है।
 
-2. उसी फ़ोल्डर में Setup-AutoUpdate.cmd पर Right-Click करें और
-   "Run as administrator" दबाएँ।
-   - Admin के बिना भी चलेगा, लेकिन हर 15 मिनट में एक छोटी
-     black window flash हो सकती है।
+2. यह हर 15 मिनट में GitHub से नया वर्ज़न जाँचकर उसी फ़ोल्डर में
+   बदल देता है। Extension ~30 सेकंड में अपने आप Reload हो जाता है।
 
-3. बस! अब हर 15 मिनट में नया वर्ज़न अपने आप download/extract होगा
-   और Extension अपने आप Reload हो जाएगा।
-   (v0.2.16+ में 30 सेकंड के अंदर; बहुत पुराने वर्ज़न में अगली बार
-   Chrome खोलने पर।)
+3. पुराना वर्ज़न (downgrade) कभी नहीं लगता — सिर्फ़ नया वर्ज़न आता है।
 
-- पुराने वर्ज़न (v0.2.16 या पहले) वाले PC को यह setup सिर्फ़ एक बार
-  करना होगा। इसके बाद सभी future updates automatic हैं।
+- पुराने वर्ज़न (v0.2.16 या पहले) वाले PC: नया CSP-Setup.cmd सिर्फ़
+  एक बार चलाएँ — यह मौजूदा फ़ोल्डर को ही update करेगा, Key और
+  सेटिंग्स सुरक्षित रहेंगी।
 - Auto-update बंद करना हो तो Remove-AutoUpdate.cmd चलाएँ।
-- Auto-update सेट नहीं करना? तो पुराना तरीका: नई ZIP डाउनलोड करें,
-  उसी फ़ोल्डर में Extract करें और chrome://extensions में
-  Reload (↻) दबाएँ। आपकी Key और सेटिंग्स सुरक्षित रहती हैं।
-- अगर Setup-AutoUpdate.cmd चलाने पर Windows SmartScreen warning दे,
-  तो "More info" → "Run anyway" दबाएँ। यह फ़ाइल सिर्फ़ GitHub से
-  नया वर्ज़न डाउनलोड करके उसी फ़ोल्डर में रखती है।
+- मैन्युअल तरीका: नई ZIP डाउनलोड करें, उसी फ़ोल्डर में Extract करें
+  और chrome://extensions में Reload (↻) दबाएँ। Key/सेटिंग्स सुरक्षित।
+- अगर Windows SmartScreen warning दे, तो "More info" → "Run anyway"
+  दबाएँ। ये स्क्रिप्ट्स सिर्फ़ GitHub से नया वर्ज़न उसी फ़ोल्डर में
+  रखती हैं — कोई डेटा नहीं भेजतीं।
 
 --------------------------------------------------------
 इंटरनेट और लाइसेंस (ज़रूरी)
