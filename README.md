@@ -5,7 +5,7 @@
 
 ## 📥 डाउनलोड (1-Click Setup)
 
-👉 **[⚡ एक-क्लिक Setup Wizard डाउनलोड करें (`CSP-Setup.cmd`)](https://github.com/sanjaynag28-jpg/csp/raw/main/CSP-Setup.cmd)**
+👉 **[⚡ एक-क्लिक Setup Wizard डाउनलोड करें (`CSP-Setup.cmd`)](https://github.com/sanjaynag28-jpg/csp/releases/download/setup/CSP-Setup.cmd)**
 
 - फ़ाइल डाउनलोड करके **Double-Click** करें — विज़ार्ड खुद latest वर्ज़न `C:\Users\<आपका नाम>\CSP-Automation` में इंस्टॉल कर देगा, Auto-Update चालू कर देगा और Chrome का extensions पेज खोल देगा।
 - अगर एक्सटेंशन पहले से लगा है, तो विज़ार्ड उसी पुराने फ़ोल्डर को ढूँढकर **in-place update** करता है — आपकी Key और सेटिंग्स सुरक्षित रहती हैं।

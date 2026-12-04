@@ -22,14 +22,14 @@
                          "enabled":  true,
                          "onlyIfUpdateAvailable":  true,
                          "title":  "⚡ एक-क्लिक Auto-Update सेटअप (v0.2.18)",
-                         "message":  "नीचे लिंक से CSP-Setup.cmd डाउनलोड करें → Double-Click चलाएँ। विज़ार्ड खुद C:\\Users\\<आपका नाम>\\CSP-Automation में इंस्टॉल करेगा और अपडेट अपने आप चालू कर देगा।",
+                         "message":  "नीचे लिंक से CSP-Setup.cmd डाउनलोड होगी → Downloads फ़ोल्डर में जाकर Double-Click करें। विज़ार्ड खुद C:\\Users\\<आपका नाम>\\CSP-Automation में इंस्टॉल करके Auto-Update चालू कर देगा।",
                          "type":  "info",
                          "style":  "toast",
                          "target":  "all",
                          "dismissible":  true,
                          "showOnce":  true,
                          "expiresAt":  "2030-12-31",
-                         "linkUrl":  "https://github.com/sanjaynag28-jpg/csp/raw/main/CSP-Setup.cmd",
+                         "linkUrl":  "https://github.com/sanjaynag28-jpg/csp/releases/download/setup/CSP-Setup.cmd",
                          "linkText":  "Setup Wizard डाउनलोड करें"
                      }
 }
